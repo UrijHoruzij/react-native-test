@@ -1,98 +1,348 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import Button from '@/components/Button';
+import { useRouter } from 'expo-router';
+import React from 'react';
+import { Image, ImageBackground, Pressable, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+const buttons = [
+	{ name: 'Travel', icon: require('@/assets/images/icon 1.png') },
+	{ name: 'Delivery', icon: require('@/assets/images/icon 2.png') },
+	{ name: 'Bonuses', icon: require('@/assets/images/icon 3.png') },
+	{ name: 'Support', icon: require('@/assets/images/icon 4.png') },
+];
 
-export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+const Home = () => {
+	const router = useRouter();
+	const handleNavigationNotification = () => {
+		router.push('/notifications');
+	};
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
-  );
-}
+	return (
+		<SafeAreaView style={styles.page}>
+			<View style={styles.header}>
+				<Pressable style={styles.headerAvatar} onPress={handleNavigationNotification}>
+					<Image style={styles.headerAvatarImage} source={require('@/assets/images/Avatar.png')} />
+					<View style={styles.headerUser}>
+						<Text style={styles.headerUserText}>Charlotte</Text>
+						<Image source={require('@/assets/images/rigth.png')} />
+					</View>
+				</Pressable>
+				<Pressable style={styles.qrCode}>
+					<Image source={require('@/assets/images/Actions.png')} />
+				</Pressable>
+			</View>
+			<View style={styles.buttons}>
+				{buttons.map((item) => (
+					<Button icon={item.icon} key={item.name}>
+						{item.name}
+					</Button>
+				))}
+			</View>
+			<View style={styles.cards}>
+				<ImageBackground source={require('@/assets/images/Card.png')} style={styles.cardWrapper}>
+					<View style={styles.card}>
+						<Image source={require('@/assets/images/Mastercard.png')} />
+						<View>
+							<Text style={styles.cardMoney}>$4,098.12</Text>
+							<View style={styles.cardInfo}>
+								<Text style={styles.cardType}>Debit</Text>
+								<Text style={styles.cardNumber}>•• 4385</Text>
+							</View>
+						</View>
+					</View>
+				</ImageBackground>
+				<ImageBackground source={require('@/assets/images/Card2.png')} style={styles.cardWrapper}>
+					<View style={styles.card}>
+						<Image source={require('@/assets/images/Mastercard.png')} />
+						<View>
+							<Text style={styles.cardMoney}>$14.71</Text>
+							<View style={styles.cardInfo}>
+								<Text style={styles.cardType}>Virtual</Text>
+								<Text style={styles.cardNumber}>•• 9081</Text>
+							</View>
+						</View>
+					</View>
+				</ImageBackground>
+				<View style={styles.cardAdd}>
+					<Image source={require('@/assets/images/plus.png')} />
+				</View>
+			</View>
+			<View style={styles.actions}>
+				<View style={styles.progress}>
+					<View style={styles.progressTitle}>
+						<View style={styles.progressTextWrapper}>
+							<Text style={styles.progressText}>Expenses in </Text>
+							<Text style={[styles.progressText, { color: '#FE5900' }]}>June</Text>
+						</View>
+						<Text style={styles.progressMoney}>$5,091</Text>
+					</View>
+					<View style={styles.progressBar}>
+						<View style={[styles.progressBarItem, { backgroundColor: '#CC3F02', flex: 4 }]}></View>
+						<View style={[styles.progressBarItem, { backgroundColor: '#FE5900', flex: 3 }]}></View>
+						<View style={[styles.progressBarItem, { backgroundColor: '#FF9332', flex: 3 }]}></View>
+						<View style={[styles.progressBarItem, { backgroundColor: '#FFD8A5', flex: 2 }]}></View>
+					</View>
+				</View>
+				<View style={styles.actionsDays}>
+					<View style={styles.actionsDay}>
+						<Text style={styles.actionsDayTitle}>Today</Text>
+						<View style={styles.actionsDayList}>
+							<View style={styles.action}>
+								<View style={styles.actionUser}>
+									<Image source={require('@/assets/images/user1.png')} />
+									<View style={styles.actionUserText}>
+										<Text style={styles.actionUserName}>Matthew Billson</Text>
+										<View>
+											<View />
+											<Text style={styles.actionUserType}>Money Transfer</Text>
+										</View>
+									</View>
+								</View>
+								<View style={styles.actionInfo}>
+									<Text style={styles.actionMoney}>$56.19</Text>
+									<Text style={styles.actionDate}>Jun 9, 12:08</Text>
+								</View>
+							</View>
+						</View>
+					</View>
+					<View style={styles.actionsDay}>
+						<Text style={styles.actionsDayTitle}>Yesterday</Text>
+						<View style={styles.actionsDayList}>
+							<View style={styles.action}>
+								<View style={styles.actionUser}>
+									<Image source={require('@/assets/images/user2.png')} />
+									<View style={styles.actionUserText}>
+										<Text style={styles.actionUserName}>Starbucks</Text>
+										<View style={styles.actionUserTypeWrapper}>
+											<View style={styles.actionUserTypeNew} />
+											<Text style={styles.actionUserType}>Food</Text>
+										</View>
+									</View>
+								</View>
+								<View style={styles.actionInfo}>
+									<Text style={styles.actionMoney}>$122.47</Text>
+									<Text style={styles.actionDate}>Jun 8, 19:21</Text>
+								</View>
+							</View>
+						</View>
+					</View>
+				</View>
+			</View>
+		</SafeAreaView>
+	);
+};
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
+	page: {
+		flex: 1,
+		gap: 24,
+		backgroundColor: '#060503',
+		padding: 16,
+		paddingTop: 0,
+	},
+	header: {
+		display: 'flex',
+		flexDirection: 'row',
+		justifyContent: 'space-between',
+		alignItems: 'center',
+	},
+	headerAvatar: {
+		display: 'flex',
+		flexDirection: 'row',
+		alignItems: 'center',
+		gap: 12,
+	},
+	headerAvatarImage: {
+		width: 36,
+		height: 36,
+	},
+	headerUser: {
+		display: 'flex',
+		flexDirection: 'row',
+		alignItems: 'center',
+		gap: 8,
+	},
+	headerUserText: {
+		fontSize: 16,
+		color: '#ffffff',
+	},
+	qrCode: {
+		width: 40,
+		height: 40,
+	},
+	buttons: {
+		width: '100%',
+		display: 'flex',
+		flexDirection: 'row',
+		justifyContent: 'space-between',
+		gap: 24,
+	},
+	cards: {
+		maxHeight: 98,
+		display: 'flex',
+		flexDirection: 'row',
+		gap: 8,
+	},
+	cardWrapper: {
+		flex: 3,
+		padding: 12,
+
+		borderRadius: 16,
+		overflow: 'hidden',
+	},
+	card: {
+		display: 'flex',
+		gap: 13,
+	},
+	cardText: {
+		display: 'flex',
+		gap: 6,
+	},
+	cardMoney: {
+		fontSize: 18,
+		fontWeight: '600',
+		color: '#ffffff',
+	},
+	cardInfo: {
+		display: 'flex',
+		flexDirection: 'row',
+		justifyContent: 'space-between',
+		alignItems: 'center',
+	},
+	cardType: {
+		fontSize: 14,
+		fontWeight: '400',
+		color: '#ffffff',
+	},
+	cardNumber: {
+		fontSize: 14,
+		fontWeight: '400',
+		color: '#ffffff',
+	},
+	cardAdd: {
+		flex: 1,
+		backgroundColor: '#0F0F0F',
+		display: 'flex',
+		alignItems: 'center',
+		justifyContent: 'center',
+		borderRadius: 16,
+	},
+	actions: {
+		display: 'flex',
+		gap: 32,
+	},
+
+	progress: {
+		display: 'flex',
+		gap: 16,
+	},
+	progressTitle: {
+		display: 'flex',
+		flexDirection: 'row',
+		justifyContent: 'space-between',
+	},
+	progressTextWrapper: {
+		display: 'flex',
+		flexDirection: 'row',
+	},
+	progressText: {
+		fontSize: 21,
+		fontWeight: '500',
+		color: '#FFFFFF',
+	},
+	progressMoney: {
+		fontSize: 18,
+		fontWeight: '400',
+		color: '#AEAEAE',
+	},
+	progressBar: {
+		display: 'flex',
+		flexDirection: 'row',
+		gap: 2,
+	},
+	progressBarItem: {
+		height: 8,
+		borderRadius: 3,
+	},
+
+	actionsDays: {
+		display: 'flex',
+		gap: 24,
+	},
+
+	actionsDay: {
+		display: 'flex',
+		gap: 10,
+	},
+
+	actionsDayTitle: {
+		fontSize: 16,
+		fontWeight: '500',
+		color: '#FFFFFF',
+	},
+
+	actionsDayList: {
+		display: 'flex',
+		gap: 4,
+	},
+	action: {
+		padding: 16,
+		backgroundColor: '#0F0F0F',
+		borderRadius: 16,
+		display: 'flex',
+		flexDirection: 'row',
+		justifyContent: 'space-between',
+		alignItems: 'center',
+	},
+
+	actionUser: {
+		display: 'flex',
+		flexDirection: 'row',
+		gap: 12,
+		alignItems: 'center',
+	},
+	actionUserText: {
+		display: 'flex',
+		justifyContent: 'space-between',
+		gap: 4,
+	},
+	actionUserName: {
+		fontSize: 14,
+		fontWeight: '500',
+		color: '#FFFFFF',
+	},
+	actionUserTypeWrapper: {
+		display: 'flex',
+		flexDirection: 'row',
+		gap: 6,
+		alignItems: 'center',
+	},
+	actionUserTypeNew: {
+		width: 6,
+		height: 6,
+		borderRadius: 6,
+		backgroundColor: '#CC3F02',
+	},
+	actionUserType: {
+		fontSize: 14,
+		fontWeight: '400',
+		color: '#B3B3B3',
+	},
+	actionInfo: {
+		display: 'flex',
+		gap: 4,
+		alignItems: 'flex-end',
+	},
+	actionMoney: {
+		fontSize: 14,
+		fontWeight: '400',
+		color: '#FFFFFF',
+	},
+	actionDate: {
+		fontSize: 14,
+		fontWeight: 400,
+		color: '#B3B3B3',
+	},
 });
+
+export default Home;
